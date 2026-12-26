@@ -76,3 +76,22 @@ test('삭제한 글은 다시 빌드하면 사라진다', (t) => {
   build(site.root);
   assert.throws(() => site.read('posts/a.html'), { code: 'ENOENT' });
 });
+
+test('apps 폴더의 웹앱을 그대로 복사하고, 삭제한 웹앱은 결과에서도 없앤다', (t) => {
+  const site = createSite(t, { 'a.md': post('가', '2026-01-01') });
+  build(site.root);
+  assert.equal(fs.existsSync(path.join(site.root, 'dist', 'apps')), false);
+
+  const app = path.join(site.root, 'apps', 'todo');
+  fs.mkdirSync(path.join(app, 'js'), { recursive: true });
+  fs.writeFileSync(path.join(app, 'index.html'), '<p>{{title}}</p>');
+  fs.writeFileSync(path.join(app, 'js', 'app.js'), 'let a;');
+  build(site.root);
+  assert.equal(site.read('apps/todo/index.html'), '<p>{{title}}</p>');
+  assert.equal(site.read('apps/todo/js/app.js'), 'let a;');
+  assert.ok(site.read('posts/a.html'));
+
+  fs.rmSync(app, { recursive: true });
+  build(site.root);
+  assert.equal(fs.existsSync(path.join(site.root, 'dist', 'apps', 'todo')), false);
+});

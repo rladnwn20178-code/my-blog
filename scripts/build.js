@@ -64,6 +64,7 @@ function renderPostList(posts) {
 function build(root) {
   const postsDir = path.join(root, 'posts');
   const assetsDir = path.join(root, 'assets');
+  const appsDir = path.join(root, 'apps');
   const distDir = path.join(root, 'dist');
   const readTemplate = (name) => fs.readFileSync(path.join(root, 'templates', name), 'utf8');
 
@@ -100,6 +101,8 @@ function build(root) {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(path.join(distDir, 'posts'), { recursive: true });
   fs.cpSync(assetsDir, path.join(distDir, 'assets'), { recursive: true });
+  // 웹앱은 변환하지 않고 그대로 복사한다. 아직 없을 수도 있다.
+  if (fs.existsSync(appsDir)) fs.cpSync(appsDir, path.join(distDir, 'apps'), { recursive: true });
   for (const page of pages) fs.writeFileSync(path.join(distDir, page.file), page.html);
   return posts;
 }
