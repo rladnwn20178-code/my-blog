@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="격자에 그린 하트 픽셀 아트">
+  <defs>
+    <pattern id="empty" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path fill="#3d5047" d="M7.5 0H15V7.5H7.5zM0 7.5H7.5V15H0z"/>
+    </pattern>
+    <pattern id="lines" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path fill="#6f8a7c" d="M0 0H30V1H1V30H0z"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="480" fill="#2b3a33"/>
+  <rect width="480" height="480" fill="url(#empty)"/>
+  <g shape-rendering="crispEdges">
+    <rect x="90" y="60" width="90" height="30" fill="#000000"/>
+    <rect x="300" y="60" width="90" height="30" fill="#000000"/>
+    <rect x="60" y="90" width="30" height="30" fill="#000000"/>
+    <rect x="90" y="90" width="90" height="30" fill="#ff5cd6"/>
+    <rect x="180" y="90" width="30" height="30" fill="#000000"/>
+    <rect x="270" y="90" width="30" height="30" fill="#000000"/>
+    <rect x="300" y="90" width="90" height="30" fill="#ff5cd6"/>
+    <rect x="390" y="90" width="30" height="30" fill="#000000"/>
+    <rect x="30" y="120" width="30" height="30" fill="#000000"/>
+    <rect x="60" y="120" width="30" height="30" fill="#ff5cd6"/>
+    <rect x="90" y="120" width="60" height="30" fill="#ffffff"/>
+    <rect x="150" y="120" width="60" height="30" fill="#ff5cd6"/>
+    <rect x="210" y="120" width="60" height="30" fill="#000000"/>
+    <rect x="270" y="120" width="150" height="30" fill="#ff5cd6"/>
+    <rect x="420" y="120" width="30" height="30" fill="#000000"/>
+    <rect x="30" y="150" width="30" height="30" fill="#000000"/>
+    <rect x="60" y="150" width="30" height="30" fill="#ff5cd6"/>
+    <rect x="90" y="150" width="30" height="30" fill="#ffffff"/>
+    <rect x="120" y="150" width="300" height="30" fill="#ff5cd6"/>
+    <rect x="420" y="150" width="30" height="30" fill="#000000"/>
+    <rect x="30" y="180" width="30" height="30" fill="#000000"/>
+    <rect x="60" y="180" width="330" height="30" fill="#ff5cd6"/>
+    <rect x="390" y="180" width="30" height="30" fill="#9c1458"/>
+    <rect x="420" y="180" width="30" height="30" fill="#000000"/>
+    <rect x="30" y="210" width="30" height="30" fill="#000000"/>
+    <rect x="60" y="210" width="330" height="30" fill="#ff5cd6"/>
+    <rect x="390" y="210" width="30" height="30" fill="#9c1458"/>
+    <rect x="420" y="210" width="30" height="30" fill="#000000"/>
+    <rect x="60" y="240" width="30" height="30" fill="#000000"/>
+    <rect x="90" y="240" width="270" height="30" fill="#ff5cd6"/>
+    <rect x="360" y="240" width="30" height="30" fill="#9c1458"/>
+    <rect x="390" y="240" width="30" height="30" fill="#000000"/>
+    <rect x="90" y="270" width="30" height="30" fill="#000000"/>
+    <rect x="120" y="270" width="210" height="30" fill="#ff5cd6"/>
+    <rect x="330" y="270" width="30" height="30" fill="#9c1458"/>
+    <rect x="360" y="270" width="30" height="30" fill="#000000"/>
+    <rect x="120" y="300" width="30" height="30" fill="#000000"/>
+    <rect x="150" y="300" width="150" height="30" fill="#ff5cd6"/>
+    <rect x="300" y="300" width="30" height="30" fill="#9c1458"/>
+    <rect x="330" y="300" width="30" height="30" fill="#000000"/>
+    <rect x="150" y="330" width="30" height="30" fill="#000000"/>
+    <rect x="180" y="330" width="90" height="30" fill="#ff5cd6"/>
+    <rect x="270" y="330" width="30" height="30" fill="#9c1458"/>
+    <rect x="300" y="330" width="30" height="30" fill="#000000"/>
+    <rect x="180" y="360" width="30" height="30" fill="#000000"/>
+    <rect x="210" y="360" width="30" height="30" fill="#ff5cd6"/>
+    <rect x="240" y="360" width="30" height="30" fill="#9c1458"/>
+    <rect x="270" y="360" width="30" height="30" fill="#000000"/>
+    <rect x="210" y="390" width="60" height="30" fill="#000000"/>
+  </g>
+  <rect width="480" height="480" fill="url(#lines)"/>
+  <path fill="none" stroke="#6f8a7c" d="M0 479.5H479.5V0"/>
+</svg>

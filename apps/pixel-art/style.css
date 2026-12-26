@@ -1,0 +1,164 @@
+:root {
+  color-scheme: dark;
+  --background: #000000;
+  --mint: #8dffc0;
+  --pink: #ff5cd6;
+  --cyan: #35e4ff;
+  --yellow: #f4ff52;
+  --muted: #8aa196;
+  --empty-dark: #2b3a33;
+  --empty-light: #3d5047;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--mint);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+
+main { max-width: 480px; margin: 0 auto; }
+p { margin: 0; }
+
+h1 {
+  margin: 0 0 0.75rem;
+  color: var(--pink);
+  font-size: clamp(2rem, 11vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 0 0.18em color-mix(in srgb, var(--pink) 55%, transparent);
+}
+
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+
+#board {
+  display: block;
+  /* 칸 크기가 고르도록 한 변을 16의 배수로 내린다. */
+  width: 100%;
+  width: round(down, 100%, 16px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.selected { margin: 0.75rem 0 0.5rem; font-weight: 700; }
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 2px solid var(--mint);
+  background: var(--background);
+  color: var(--mint);
+  font-weight: 700;
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.eraser { grid-column: 1 / -1; margin-top: 4px; }
+.option:not(:has(:checked)) .check { display: none; }
+/* 노랑이나 흰색 칸에서도 테두리가 보이게 안쪽에 검은 선을 둔다. */
+.option:has(:checked) { border: 4px solid var(--yellow); box-shadow: inset 0 0 0 2px var(--background); }
+.option:has(:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0.75rem; }
+
+button {
+  flex: 1 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.625rem;
+  border: 2px solid var(--cyan);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled { border-style: dashed; border-color: var(--muted); color: var(--muted); cursor: default; }
+
+@media (hover: hover) {
+  button:enabled:hover { background: var(--cyan); color: var(--background); }
+}
+
+.message { min-height: 1.5em; }
+
+.result {
+  display: block;
+  width: min(100%, 256px);
+  height: auto;
+  margin: 0.75rem 0;
+  /* 투명한 부분을 격자의 빈칸과 같은 무늬로 보여준다. */
+  background: repeating-conic-gradient(var(--empty-dark) 0 25%, var(--empty-light) 0 50%) 0 0 / 8px 8px;
+}
+
+/* 가로로 든 휴대폰: 격자를 왼쪽에 두고, 오른쪽을 스크롤해도 보이게 붙여 둔다. */
+@media (orientation: landscape) and (max-height: 500px) {
+  main {
+    display: grid;
+    grid-template: auto 1fr / auto minmax(0, 1fr);
+    column-gap: 1rem;
+    max-width: 800px;
+  }
+
+  h1 { grid-area: 1 / 2; font-size: 1.75rem; }
+  .tools { grid-area: 2 / 2; }
+
+  #board {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    width: min(100vh - 2rem, 100vw - 15.5rem);
+    width: round(down, min(100svh - 2rem, 100vw - 15.5rem), 16px);
+  }
+
+  .palette { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
