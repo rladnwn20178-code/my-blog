@@ -49,6 +49,33 @@ time { color: var(--yellow); font-size: 0.9375rem; }
 
 .sign p { margin: 0.75rem 0 0; font-size: 1.125rem; }
 
+/* 웹앱 카드 */
+.apps { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+
+.app-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(6rem, 30vw, 13rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0.375rem clamp(1rem, 4vw, 2rem);
+  border: 2px solid var(--text);
+  padding: 1rem;
+}
+
+.app-card img { grid-row: 1 / -1; display: block; width: 100%; height: auto; }
+.app-card h2 { margin: 0; font-size: clamp(1.75rem, 5vw, 3.25rem); line-height: 1.2; }
+.app-card h2 a { color: var(--text); text-decoration: none; }
+/* 카드 전체를 누를 수 있게 한다. */
+.app-card h2 a::after { content: ""; position: absolute; inset: 0; }
+.app-card h2 a:focus-visible { outline: none; }
+.app-card h2 a:focus-visible::after { outline: 2px solid var(--yellow); outline-offset: 4px; }
+.app-card p { margin: 0; }
+
+@media (hover: hover) {
+  .app-card:hover { background: var(--text); }
+  .app-card:hover :is(a, p) { color: var(--background); }
+}
+
 /* 글 목록: 줄마다 다른 네온 색 */
 .post-list { margin: 0; padding: 0; list-style: none; }
 

@@ -1,0 +1,144 @@
+:root {
+  color-scheme: dark;
+  --background: #000000;
+  --surface: #0e1411;
+  --line: #24493a;
+  --mint: #8dffc0;
+  --pink: #ff5cd6;
+  --cyan: #35e4ff;
+  --yellow: #f4ff52;
+  --gap: min(2.5vw, 12px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--mint);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  word-break: keep-all;
+}
+
+main { max-width: 480px; margin: 0 auto; }
+
+h1 {
+  margin: 0 0 0.75rem;
+  color: var(--pink);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 0 0.18em color-mix(in srgb, var(--pink) 55%, transparent);
+}
+
+.bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+dl { display: flex; gap: 1.5rem; margin: 0; }
+dt { font-size: 0.875rem; }
+dd { margin: 0; color: var(--yellow); font-size: 1.5rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--cyan);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+
+@media (hover: hover) {
+  button:hover { background: var(--cyan); color: var(--background); }
+}
+
+.board {
+  position: relative;
+  /* 가로로 든 휴대폰에서도 보드 전체가 한 화면에 들어오게 한다. */
+  max-width: max(240px, 100svh - 2rem);
+  margin-inline: auto;
+  padding: var(--gap);
+  background: var(--line);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tiles {
+  --cell: calc((100% - 3 * var(--gap)) / 4);
+  --lines: transparent 0 var(--cell), var(--line) var(--cell) calc(var(--cell) + var(--gap));
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  /* 빈칸 16개를 요소 없이 격자무늬로 그린다. */
+  background:
+    repeating-linear-gradient(to right, var(--lines)),
+    repeating-linear-gradient(to bottom, var(--lines)),
+    var(--surface);
+}
+
+.tile {
+  --neon: var(--mint);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  translate: calc(var(--col) * (100% + var(--gap))) calc(var(--row) * (100% + var(--gap)));
+  border: 3px solid var(--neon);
+  background: var(--neon);
+  color: var(--background);
+  font-size: calc(min(10, 27 / var(--digits)) * 1cqw);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tile:is([data-value="4"], [data-value="64"], [data-value="1024"]) { --neon: var(--cyan); }
+.tile:is([data-value="8"], [data-value="128"], [data-value="2048"]) { --neon: var(--yellow); }
+.tile:is([data-value="16"], [data-value="256"], .huge) { --neon: var(--pink); }
+.tile:is([data-value="2"], [data-value="4"], [data-value="8"], [data-value="16"]) { background: var(--surface); color: var(--neon); }
+.tile:is([data-value="512"], [data-value="1024"], [data-value="2048"], .huge) { box-shadow: inset 0 0 0 3px var(--background); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 시간은 app.js의 SLIDE_MS와 같아야 한다. */
+  .tile { transition: translate 120ms ease-out; }
+  .pop { animation: pop 120ms ease-out; }
+  @keyframes pop { from { scale: 0.6; } }
+}
+
+.notice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: rgb(0 0 0 / 85%);
+  text-align: center;
+}
+
+.notice h2 { margin: 0; color: var(--yellow); font-size: 2rem; line-height: 1.2; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.help { margin: 1rem 0 0; font-size: 0.9375rem; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

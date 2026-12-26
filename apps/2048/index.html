@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>2048</title>
+  <meta name="description" content="방향키나 스와이프로 숫자 타일을 밀어 2048을 만드는 퍼즐 게임">
+  <link rel="icon" href="preview.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>2048</h1>
+
+    <div class="bar">
+      <dl>
+        <div><dt>점수</dt><dd id="score">0</dd></div>
+        <div><dt>최고 점수</dt><dd id="best">0</dd></div>
+      </dl>
+      <button type="button" id="new-game">새 게임</button>
+    </div>
+
+    <div id="board" class="board" role="group" aria-label="게임 보드" tabindex="-1">
+      <ul id="rows" class="sr-only"></ul>
+      <div id="tiles" class="tiles" aria-hidden="true"></div>
+      <div id="notice" class="notice" role="dialog" aria-labelledby="notice-title" hidden>
+        <h2 id="notice-title"></h2>
+        <div class="actions">
+          <button type="button" id="continue">계속하기</button>
+          <button type="button" id="restart">새 게임</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="help">방향키나 스와이프로 타일을 움직이세요.</p>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+  </main>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
