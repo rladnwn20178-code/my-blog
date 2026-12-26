@@ -3,28 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
   <title>{{title}} | {{siteTitle}}</title>
   <meta name="description" content="{{description}}">
-  <script>
-    try {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    } catch {}
-  </script>
   <link rel="stylesheet" href="../assets/style.css">
-  <script src="../assets/theme.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="../index.html">{{siteTitle}}</a>
-    <button class="theme-toggle" type="button" hidden></button>
+    <a href="../index.html">{{siteTitle}}</a>
   </header>
   <main>
-    <article>
-      <header class="post-header">
-        <h1>{{title}}</h1>
+    <article class="post">
+      <h1>{{title}}</h1>
+      <div class="post-rail">
         <time datetime="{{date}}">{{dateText}}</time>
-      </header>
+        <a href="../index.html">글 목록으로</a>
+      </div>
       <div class="post-body">
 {{content}}
       </div>
