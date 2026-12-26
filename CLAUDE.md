@@ -30,6 +30,10 @@ node --test              # 테스트 실행
 
 사이트 내부 링크는 상대 경로로 쓴다. `dist/index.html`을 서버 없이 바로 열어도, 하위 경로에 배포해도 동작해야 한다.
 
+## 배포
+
+`main`에 푸시하면 `.github/workflows/deploy.yml`이 테스트와 빌드를 거쳐 GitHub Pages에 배포한다. 테스트가 실패하면 배포하지 않는다. 주소: https://rladnwn20178-code.github.io/my-blog/
+
 ## 글 형식
 
 파일 이름은 영문 소문자, 숫자, 하이픈으로 쓰고, 그대로 URL이 된다: `posts/hello-world.md` → `dist/posts/hello-world.html`
