@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(~/.claude/settings.json)",
+      "Bash(rm -rf*)",
+      "Bash(rm -fr*)",
+      "Bash(rm -Rf*)",
+      "Bash(rm -fR*)",
+      "Bash(rm -r -f*)",
+      "Bash(rm -R -f*)",
+      "Bash(rm -f -r*)",
+      "Bash(rm -f -R*)",
+      "Bash(rm * -rf*)",
+      "Bash(rm * -fr*)",
+      "Bash(rm --recursive --force*)",
+      "Bash(rm --force --recursive*)",
+      "Bash(sudo)",
+      "Bash(sudo *)",
+      "Bash(chmod 777*)",
+      "Bash(chmod 0777*)",
+      "Bash(chmod * 777*)",
+      "Bash(chmod * 0777*)",
+      "PowerShell(rm -rf*)",
+      "PowerShell(sudo)",
+      "PowerShell(sudo *)",
+      "PowerShell(chmod 777*)",
+      "PowerShell(chmod * 777*)",
+      "Bash(git push --force)",
+      "Bash(git push --force *)",
+      "Bash(git push * --force)",
+      "Bash(git push * --force *)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git -C * push --force*)",
+      "Bash(git -C * push * --force*)",
+      "Bash(git -C * push -f*)",
+      "Bash(git -C * push * -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git reset * --hard*)",
+      "Bash(git -C * reset --hard*)",
+      "Bash(git -C * reset * --hard*)",
+      "PowerShell(git push --force)",
+      "PowerShell(git push --force *)",
+      "PowerShell(git push * --force)",
+      "PowerShell(git push * --force *)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(git push * +*)",
+      "PowerShell(git -C * push --force*)",
+      "PowerShell(git -C * push * --force*)",
+      "PowerShell(git -C * push -f*)",
+      "PowerShell(git -C * push * -f*)",
+      "PowerShell(git reset --hard*)",
+      "PowerShell(git reset * --hard*)",
+      "PowerShell(git -C * reset --hard*)",
+      "PowerShell(git -C * reset * --hard*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-remote-scripts.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
